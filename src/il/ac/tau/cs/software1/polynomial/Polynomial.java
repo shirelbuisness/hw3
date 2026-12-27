@@ -24,10 +24,7 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		this.coefficients = new double[coefficients.length];
-		for (int i = 0; i < coefficients.length; i++) {
-			this.coefficients[i] = coefficients[i];
-		}
+		this.coefficients = coefficients.clone();
 	}
 
 	/*
@@ -64,10 +61,11 @@ public class Polynomial {
 	 */
 	public void setCoefficient(int n, double c) {
 		if (n >= coefficients.length) {
-			double[] bigger = new double[n + 1];
-			for (int i = 0; i < coefficients.length; i++) {
-				bigger[i] = coefficients[i];
+			if (c == 0) {
+				return; // this coefficient is already 0, so there is no need to grow the array
 			}
+			double[] bigger = new double[n + 1];
+			System.arraycopy(coefficients, 0, bigger, 0, coefficients.length);
 			coefficients = bigger;
 		}
 		coefficients[n] = c;

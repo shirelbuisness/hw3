@@ -21,7 +21,7 @@ public class CollectionsExercise {
 			for (Map.Entry<Character, Set<String>> entry : dictionary.entrySet()) {
 				Map<String, Integer> stringCounts = counts.computeIfAbsent(entry.getKey(), key -> new HashMap<>());
 				for (String s : entry.getValue()) {
-					stringCounts.put(s, stringCounts.getOrDefault(s, 0) + 1);
+					stringCounts.merge(s, 1, Integer::sum);
 				}
 			}
 		}
